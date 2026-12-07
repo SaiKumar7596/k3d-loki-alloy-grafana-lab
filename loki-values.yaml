@@ -1,13 +1,12 @@
-
-deploymentMode: Monolithic
-
+deploymentMode: SingleBinary
+ 
 loki:
   auth_enabled: false
   useTestSchema: false
-
+ 
   commonConfig:
     replication_factor: 1
-
+ 
   schemaConfig:
     configs:
       - from: "2024-04-01"
@@ -17,17 +16,17 @@ loki:
         index:
           prefix: index_
           period: 24h
-
+ 
   storage:
     type: filesystem
     bucketNames:
       chunks: chunks
       ruler: ruler
       admin: admin
-
+ 
   limits_config:
-    volume_enabled: true
-
+    volume_enabled: false
+ 
 singleBinary:
   replicas: 1
   persistence:
@@ -38,27 +37,27 @@ singleBinary:
   extraVolumeMounts:
     - name: loki-data
       mountPath: /var/loki
-
+ 
 gateway:
-  enabled: false
-
+  enabled: true
+ 
 lokiCanary:
-  enabled: false
-
+  enabled: true
+ 
 test:
-  enabled: false
-
+  enabled: true
+ 
 chunksCache:
-  enabled: false
-
+  enabled: true
+ 
 resultsCache:
-  enabled: false
-
+  enabled: true
+ 
 read:
   replicas: 0
-
+ 
 write:
   replicas: 0
-
+ 
 backend:
   replicas: 0
